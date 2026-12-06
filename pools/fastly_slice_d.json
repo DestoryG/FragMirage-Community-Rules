@@ -1,0 +1,25 @@
+{
+  "poolKey": "fastly_slice_d",
+  "title": "Fastly Anycast Slice D (3rd Octet % 4 == 0)",
+  "vendor": "fastly",
+  "version": "1.0.0",
+  "provider": "cidr_anycast",
+  "thirdOctetMod4Filter": 0,
+  "cidrs": [
+    "151.101.0.0/16",
+    "199.232.0.0/16",
+    "146.75.0.0/17"
+  ],
+  "seedIps": [
+    "151.101.0.193",
+    "151.101.64.193",
+    "151.101.128.193",
+    "151.101.192.193"
+  ],
+  "staticFallbackIps": [
+    "151.101.0.193",
+    "151.101.64.193"
+  ],
+  "probeHost": "imgur.com",
+  "verifyUpstreamCert": true
+}

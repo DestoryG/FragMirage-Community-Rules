@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_imgur",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "metadata": {
+    "title": "Imgur Image Hosting (Fastly Empty-SNI Mirage)",
+    "description": "Access Imgur & StackOverflow image hosting via Fastly Slice D with Empty-SNI Mirage and VendorSharedEdgeCert verification.",
+    "tags": ["cdn", "media", "imgur", "fastly"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["fastly_slice_d"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "imgur.com",
+      "*.imgur.com",
+      "i.stack.imgur.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "cidr_anycast",
+    "poolKey": "fastly_slice_d",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "certPolicy": "VendorSharedEdgeCert"
+    }
+  }
+}

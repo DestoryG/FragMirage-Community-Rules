@@ -1,0 +1,25 @@
+{
+  "poolKey": "cloudflare_anycast_edge",
+  "title": "Cloudflare Global Anycast Edge",
+  "vendor": "cloudflare",
+  "version": "1.0.0",
+  "provider": "cidr_anycast",
+  "cidrs": [
+    "104.16.0.0/13",
+    "104.24.0.0/14",
+    "172.64.0.0/13",
+    "162.158.0.0/15"
+  ],
+  "seedIps": [
+    "104.18.42.239",
+    "172.64.145.17",
+    "104.16.132.229",
+    "104.17.154.20"
+  ],
+  "staticFallbackIps": [
+    "104.18.42.239",
+    "172.64.145.17"
+  ],
+  "probeHost": "cloudflare.com",
+  "verifyUpstreamCert": true
+}

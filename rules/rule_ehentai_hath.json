@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_ehentai_hath",
+  "version": "1.0.0",
+  "priority": 110,
+  "enabled": true,
+  "metadata": {
+    "title": "E-Hentai H@H Volunteer Nodes (Dynamic Ports)",
+    "description": "Resolves *.hath.network volunteer node unicast IPs via anti-poisoning CleanDoH and applies Frag TLS splitting on dynamic non-443 HTTPS ports.",
+    "tags": ["acg", "ehentai", "hath"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": [],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "*.hath.network"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "clean_doh",
+    "poolKey": "",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L3_TcpDisorderSni",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}

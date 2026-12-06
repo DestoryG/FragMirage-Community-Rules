@@ -1,0 +1,11 @@
+{
+  "id": "pack_ehentai_suite",
+  "title": "E-Hentai / ExHentai 全家桶",
+  "description": "一站式聚合 E-Hentai 表站、ExHentai 里站与 H@H 志愿者动态高位端口节点，支持非 443 端口 TLS 首包切片绕过。",
+  "tags": ["acg", "ehentai", "exhentai"],
+  "rules": [
+    "rule_ehentai_front",
+    "rule_exhentai",
+    "rule_ehentai_hath"
+  ]
+}

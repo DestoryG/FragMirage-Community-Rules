@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_ehentai_front",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "metadata": {
+    "title": "E-Hentai Front & EHGT Thumbnails",
+    "description": "Access E-Hentai main gallery and public thumbnail CDN (ehgt.org) using Cloudflare Anycast Edge and Frag DPI bypass.",
+    "tags": ["acg", "ehentai", "cloudflare"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["cloudflare_anycast_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "e-hentai.org",
+      "*.e-hentai.org",
+      "ehgt.org",
+      "*.ehgt.org"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "cidr_anycast",
+    "poolKey": "cloudflare_anycast_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L4_FakePacketDisorder",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}

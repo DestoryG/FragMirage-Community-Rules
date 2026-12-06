@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_exhentai",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "metadata": {
+    "title": "ExHentai Core (Strict SNI Frag)",
+    "description": "Access ExHentai preserving real SNI via Frag L4 FakePacketDisorder to pass Cloudflare strict SNI validation.",
+    "tags": ["acg", "exhentai", "cloudflare"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["cloudflare_anycast_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "exhentai.org",
+      "*.exhentai.org"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "cidr_anycast",
+    "poolKey": "cloudflare_anycast_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L4_FakePacketDisorder",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}

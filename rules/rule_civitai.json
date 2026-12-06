@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_civitai",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "metadata": {
+    "title": "CivitAI Models & R2 Storage (Cloudflare Frag)",
+    "description": "Accelerate CivitAI web pages and Cloudflare R2 model downloads using Cloudflare Anycast Edge and L3 TCP SNI Disorder.",
+    "tags": ["developer", "acg", "ai", "cloudflare"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["cloudflare_anycast_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "civitai.com",
+      "*.civitai.com",
+      "*.r2.cloudflarestorage.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "cidr_anycast",
+    "poolKey": "cloudflare_anycast_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "auto_tuned",
+      "lockedStrategy": "L3_TcpDisorderSni",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}
