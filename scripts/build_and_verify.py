@@ -68,6 +68,28 @@ def load_and_validate():
             if redir:
                 assert redir.endswith(ALLOWED_REDIRECT_SUFFIXES), f"[SECURITY] Untrusted 302 host {redir} in {rid}"
 
+            # PathTransforms Anti-Injection CI Gate
+            ALLOWED_TRANSFORM_KEYS = {
+                "pathPatterns", "methods", "appendUserAgent",
+                "upsertCookies", "stripCookieKeys", "acceptLanguageOverride"
+            }
+            for pt in m_opts.get("pathTransforms", []):
+                unknown_keys = set(pt.keys()) - ALLOWED_TRANSFORM_KEYS
+                assert not unknown_keys, f"[SECURITY] Forbidden pathTransform keys {unknown_keys} in {rid}"
+                methods = [m.upper() for m in pt.get("methods", ["GET", "HEAD"])]
+                assert set(methods).issubset({"GET", "HEAD"}), \
+                    f"[SECURITY] Rule {rid} pathTransforms may only target GET/HEAD, got {methods}"
+
+                strings_to_check = [pt.get("appendUserAgent") or "", pt.get("acceptLanguageOverride") or ""]
+                for k, v in (pt.get("upsertCookies") or {}).items():
+                    assert not any(c in k for c in "=; \t\r\n\0"), f"[SECURITY] Invalid cookie key '{k}' in {rid}"
+                    assert ";" not in v, f"[SECURITY] Semicolon injection in cookie value '{k}' in {rid}"
+                    strings_to_check.append(v)
+                strings_to_check.extend(pt.get("stripCookieKeys") or [])
+
+                for s in strings_to_check:
+                    assert not any(c in s for c in "\r\n\0"), f"[SECURITY] CRLF/Null control char detected in {rid}"
+
         meta = doc.get("metadata", {})
         rules_index[rid] = {
             "id": rid,

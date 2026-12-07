@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_steam_store",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "mutexGroup": "steam_store",
+  "metadata": {
+    "title": "Steam Store (Standard Akamai Mirage)",
+    "description": "标准版 Steam 商店加速规则，通过 Akamai 官方边缘池与空 SNI Mirage 直连商店、结账与登录服务。",
+    "tags": ["gaming", "steam", "akamai"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["akamai_steam_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "store.steampowered.com",
+      "checkout.steampowered.com",
+      "help.steampowered.com",
+      "login.steampowered.com",
+      "store.akamai.steamstatic.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "geodns_ecs",
+    "poolKey": "akamai_steam_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "certPolicy": "VendorSharedEdgeCert"
+    }
+  }
+}

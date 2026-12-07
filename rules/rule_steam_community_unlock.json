@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_steam_community_unlock",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": false,
+  "mutexGroup": "steam_community",
+  "metadata": {
+    "title": "Steam Community (Discussions Read-Only Unlock)",
+    "description": "对讨论区路径临时在转发层隐藏国区登录 Cookie 以支持只读看帖，不影响本地登录态，不经任何第三方服务器中转。",
+    "tags": ["gaming", "steam", "akamai"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["akamai_steam_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "steamcommunity.com",
+      "www.steamcommunity.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "geodns_ecs",
+    "poolKey": "akamai_steam_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "certPolicy": "VendorSharedEdgeCert",
+      "pathTransforms": [
+        {
+          "pathPatterns": [
+            "*/discussions*",
+            "/forum/*",
+            "/comment/*"
+          ],
+          "methods": ["GET", "HEAD"],
+          "appendUserAgent": "Googlebot/2.1 (+http://www.google.com/bot.html)",
+          "upsertCookies": {
+            "birthtime": "0",
+            "lastagecheckage": "1-0-1990",
+            "wants_mature_content": "1"
+          },
+          "stripCookieKeys": ["steamLoginSecure", "steamCountry"]
+        }
+      ]
+    }
+  }
+}

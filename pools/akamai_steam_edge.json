@@ -1,0 +1,26 @@
+{
+  "poolKey": "akamai_steam_edge",
+  "title": "Akamai Steam Global Edge (GeoDNS ECS)",
+  "vendor": "akamai",
+  "version": "1.0.0",
+  "provider": "geodns_ecs",
+  "probeCname": "steamcommunity-a.akamaihd.net.edgesuite.net",
+  "ecsProbeDomains": [
+    "steamstore-a.akamaihd.net.edgesuite.net",
+    "steamcommunity-a.akamaihd.net.edgesuite.net"
+  ],
+  "seedIps": [
+    "23.48.5.25",
+    "23.60.96.159",
+    "23.204.80.234",
+    "23.32.238.243"
+  ],
+  "staticFallbackIps": [
+    "23.48.5.25",
+    "23.60.96.159",
+    "23.204.80.234",
+    "23.32.238.243"
+  ],
+  "probeHost": "steamcommunity.com",
+  "verifyUpstreamCert": true
+}

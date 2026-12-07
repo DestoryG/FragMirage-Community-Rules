@@ -1,0 +1,12 @@
+{
+  "id": "pack_steam_suite",
+  "title": "Steam 商店与社区全家桶（含锁区浏览解锁切换）",
+  "description": "包含 Steam 商店与社区标准版（默认激活）及纯本地无服务器锁区浏览解锁版，可在规则中心按互斥组一键单选切换。",
+  "tags": ["gaming", "steam", "akamai"],
+  "rules": [
+    "rule_steam_store",
+    "rule_steam_store_unlock",
+    "rule_steam_community",
+    "rule_steam_community_unlock"
+  ]
+}

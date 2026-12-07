@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_steam_community",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "mutexGroup": "steam_community",
+  "metadata": {
+    "title": "Steam Community (Standard Akamai Mirage)",
+    "description": "标准版 Steam 社区加速规则，通过 Akamai 官方边缘池与空 SNI Mirage 直连社区、创意工坊与市场。",
+    "tags": ["gaming", "steam", "akamai"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["akamai_steam_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "steamcommunity.com",
+      "www.steamcommunity.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "geodns_ecs",
+    "poolKey": "akamai_steam_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "certPolicy": "VendorSharedEdgeCert"
+    }
+  }
+}

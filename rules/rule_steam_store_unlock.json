@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_steam_store_unlock",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": false,
+  "mutexGroup": "steam_store",
+  "metadata": {
+    "title": "Steam Store (Region-Lock & Age-Gate Browse Unlock)",
+    "description": "仅解锁纯本地商店详情页、年龄墙与评论区浏览，不可跨区购买。所有流量 100% 直连官方 Akamai 边缘节点，绝不修改客户端本地 Cookie。",
+    "tags": ["gaming", "steam", "akamai"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["akamai_steam_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "store.steampowered.com",
+      "checkout.steampowered.com",
+      "help.steampowered.com",
+      "login.steampowered.com",
+      "store.akamai.steamstatic.com"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "geodns_ecs",
+    "poolKey": "akamai_steam_edge",
+    "staticFallbackIps": []
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "certPolicy": "VendorSharedEdgeCert",
+      "pathTransforms": [
+        {
+          "pathPatterns": [
+            "/app/*",
+            "/agecheck/*",
+            "/sub/*",
+            "/bundle/*",
+            "/appreviews/*"
+          ],
+          "methods": ["GET", "HEAD"],
+          "appendUserAgent": "Googlebot/2.1 (+http://www.google.com/bot.html)",
+          "upsertCookies": {
+            "birthtime": "0",
+            "lastagecheckage": "1-0-1990",
+            "wants_mature_content": "1"
+          },
+          "stripCookieKeys": ["steamCountry"]
+        }
+      ]
+    }
+  }
+}
