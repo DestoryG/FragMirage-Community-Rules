@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "rule_pixiv_main",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "priority": 100,
   "enabled": true,
   "metadata": {
-    "title": "Pixiv Main & Fanbox",
-    "description": "Pixiv 主站、Fanbox 与 Booth 加速规则，使用无污染 DoH 解析与 L4 伪包乱序分片。",
-    "tags": ["acg", "pixiv", "cloudflare", "frag"],
+    "title": "Pixiv Main & Fanbox (Clean DoH + Frag)",
+    "description": "Pixiv 主站、Fanbox 与 Booth 加速规则，使用独立 Clean DoH 实时解析并测速 Pixiv 专属 Cloudflare 节点（自动剔除超时 IP），配合 L4 伪包乱序分片直连。",
+    "tags": ["acg", "pixiv", "cloudflare", "clean_doh", "frag"],
     "author": "community",
     "updatedAt": "2026-12-07T00:00:00Z"
   },
   "dependencies": {
-    "pools": ["cloudflare_anycast_edge"],
+    "pools": [],
     "geosites": ["pixiv"]
   },
   "match": {
@@ -37,11 +37,11 @@
   "ipOptimization": {
     "enabled": true,
     "provider": "clean_doh",
-    "poolKey": "cloudflare_anycast_edge",
+    "poolKey": "pixiv_main_clean_doh",
     "probeCname": "www.pixiv.net.cdn.cloudflare.net",
     "staticFallbackIps": [
-      "104.18.42.239",
-      "172.64.145.17"
+      "172.64.145.17",
+      "104.18.42.239"
     ]
   },
   "connection": {
