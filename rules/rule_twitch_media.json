@@ -30,7 +30,7 @@
   "ipOptimization": {
     "enabled": true,
     "provider": "clean_doh",
-    "poolKey": "",
+    "poolKey": "twitch_media_clean_doh",
     "probeCname": "static-cdn.jtvnw.net",
     "staticFallbackIps": [
       "151.101.2.214",

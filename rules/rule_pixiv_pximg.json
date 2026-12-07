@@ -30,7 +30,7 @@
   "ipOptimization": {
     "enabled": true,
     "provider": "clean_doh",
-    "poolKey": "",
+    "poolKey": "pixiv_pximg_clean_doh",
     "probeCname": "i.pximg.net",
     "staticFallbackIps": [
       "210.140.92.140",

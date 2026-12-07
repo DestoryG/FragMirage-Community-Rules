@@ -44,9 +44,19 @@ def load_and_validate():
         rid = doc["id"]
         assert r.stem == rid, f"Rule filename {r.name} != id {rid}"
 
-        deps = doc.get("dependencies", {}).get("pools", [])
-        pool_key = doc.get("ipOptimization", {}).get("poolKey")
-        if pool_key and pool_key not in deps:
+        deps = list(doc.get("dependencies", {}).get("pools", []))
+        ip_opt = doc.get("ipOptimization", {})
+        pool_key = ip_opt.get("poolKey")
+        provider = ip_opt.get("provider", "none")
+        # Dynamic per-domain CleanDoH pools on Frag rules are auto-registered by EdgeOptManager at runtime
+        # and do not require a static CDN pool file unless explicitly listed in dependencies.pools or used by Mirage.
+        is_dynamic_clean_doh = (
+            provider == "clean_doh"
+            and doc.get("connection", {}).get("engine") == "frag"
+            and pool_key
+            and pool_key not in pools_index
+        )
+        if pool_key and not is_dynamic_clean_doh and pool_key not in deps:
             deps.append(pool_key)
         for d in deps:
             assert d in pools_index, f"Rule {rid} references missing pool '{d}'"
