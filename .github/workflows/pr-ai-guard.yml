@@ -1,0 +1,73 @@
+name: PR Security & AI Constitution Guard
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  models: read
+
+jobs:
+  security-and-ai-audit:
+    runs-on: ubuntu-latest
+    steps:
+      # 关键安全设计：仅检出受保护的 base (main) 分支，绝不检出并执行外部 PR 里的脚本
+      - name: Checkout Trusted Base Branch
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: pip install cryptography
+
+      # 第一关：将 PR 中的 JSON 数据安全同步至临时沙箱后执行确定性 Schema / Anti-MITM 硬检
+      - name: Stage 1 - Deterministic Schema & Anti-MITM Gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PYTHONPATH: .
+        run: |
+          rm -rf /tmp/pr_sandbox
+          mkdir -p /tmp/pr_sandbox
+          cp -r scripts /tmp/pr_sandbox/
+          git fetch "https://github.com/${PR_HEAD_REPO}.git" "${PR_HEAD_SHA}" --depth=1
+          git --work-tree=/tmp/pr_sandbox checkout FETCH_HEAD -- pools rules packs 2>/dev/null || true
+          if ! python /tmp/pr_sandbox/scripts/build_and_verify.py --check-only > /tmp/verify.log 2>&1; then
+            python -c '
+          import os
+          from scripts.ai_pr_guard import post_comment_and_close
+          repo = os.environ["GITHUB_REPOSITORY"]
+          owner = repo.split("/")[0].lower()
+          author = os.environ.get("PR_AUTHOR", "").lower()
+          err = open("/tmp/verify.log", encoding="utf-8", errors="replace").read()
+          post_comment_and_close(
+              repo,
+              int(os.environ["PR_NUMBER"]),
+              os.environ["GITHUB_TOKEN"],
+              "确定性安全网关拦截（未通过 Schema / 防 MITM 校验）",
+              f"PR 未通过基础 Schema / 防 MITM 静态校验：\n\n```text\n{err}\n```",
+              close=(author != owner)
+          )'
+            exit 1
+          fi
+
+      # 第二关：调用大模型对照 main 分支的 README.md 进行语义安全审查与违规自动关单
+      - name: Stage 2 - AI README Constitution Audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # 默认零配置走 GitHub Models (免费使用 GITHUB_TOKEN)；
+          # 若想切换为 DeepSeek API，只需在仓库 Secrets/Variables 配好下面三个变量即可：
+          AI_CHAT_COMPLETIONS_URL: ${{ vars.AI_CHAT_COMPLETIONS_URL || 'https://models.github.ai/inference/chat/completions' }}
+          AI_MODEL: ${{ vars.AI_MODEL || 'openai/gpt-4o' }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: python scripts/ai_pr_guard.py
