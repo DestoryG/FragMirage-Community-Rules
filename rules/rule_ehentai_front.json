@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "rule_ehentai_front",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "priority": 100,
   "enabled": true,
   "metadata": {
-    "title": "E-Hentai Front (Cloudflare Anycast)",
-    "description": "Access E-Hentai main gallery (e-hentai.org) using Cloudflare Anycast Edge and Frag DPI bypass.",
-    "tags": ["acg", "ehentai", "cloudflare"],
+    "title": "E-Hentai Front (Clean DoH + Frag)",
+    "description": "使用无污染 DoH 实时解析 e-hentai.org 专属 Cloudflare 节点（避免通用 CF 泛播池触发 Error 1034 Edge IP Restricted）与 L4 伪包乱序直连。",
+    "tags": ["acg", "ehentai", "cloudflare", "clean_doh"],
     "author": "community",
     "updatedAt": "2026-12-07T00:00:00Z"
   },
   "dependencies": {
-    "pools": ["cloudflare_anycast_edge"],
+    "pools": [],
     "geosites": []
   },
   "match": {
@@ -26,9 +26,13 @@
   "quicPolicy": "reject_icmp",
   "ipOptimization": {
     "enabled": true,
-    "provider": "cidr_anycast",
-    "poolKey": "cloudflare_anycast_edge",
-    "staticFallbackIps": []
+    "provider": "clean_doh",
+    "poolKey": "ehentai_front_clean_doh",
+    "probeCname": "e-hentai.org",
+    "staticFallbackIps": [
+      "172.66.132.196",
+      "172.66.140.62"
+    ]
   },
   "connection": {
     "engine": "frag",
