@@ -1,0 +1,22 @@
+{
+  "poolKey": "fastly_twitch_edge",
+  "title": "Fastly Twitch Edge (Clean DoH)",
+  "vendor": "fastly",
+  "version": "1.0.0",
+  "provider": "clean_doh",
+  "probeCname": "www.twitch.tv",
+  "seedIps": [
+    "151.101.2.214",
+    "151.101.66.214",
+    "151.101.130.214",
+    "151.101.194.214"
+  ],
+  "staticFallbackIps": [
+    "151.101.2.214",
+    "151.101.66.214",
+    "151.101.130.214",
+    "151.101.194.214"
+  ],
+  "probeHost": "www.twitch.tv",
+  "verifyUpstreamCert": true
+}

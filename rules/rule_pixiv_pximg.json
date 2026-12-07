@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_pixiv_pximg",
+  "version": "1.0.0",
+  "priority": 150,
+  "enabled": true,
+  "metadata": {
+    "title": "Pixiv Image CDN - pximg",
+    "description": "Pixiv 原图与缩略图图床（pximg.net），使用无污染 DoH 实时解析日本源站 IP 与 L4 伪包乱序分片。",
+    "tags": ["acg", "pixiv", "pximg", "clean_doh"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": [],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "pximg.net",
+      "i.pximg.net",
+      "s.pximg.net",
+      "imp.pximg.net",
+      "*.pximg.net"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "clean_doh",
+    "poolKey": "",
+    "probeCname": "i.pximg.net",
+    "staticFallbackIps": [
+      "210.140.92.140",
+      "210.140.92.145",
+      "210.140.131.145",
+      "210.140.131.147"
+    ]
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L4_FakePacketDisorder",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}

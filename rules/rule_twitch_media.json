@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_twitch_media",
+  "version": "1.0.0",
+  "priority": 90,
+  "enabled": true,
+  "metadata": {
+    "title": "Twitch Media & AWS CloudFront (Clean DoH + Frag)",
+    "description": "针对 Twitch 静态封面（jtvnw.net）、推流调度（ttvnw.net）与 CloudFront 媒体节点使用无污染 DoH + L1 多记录分片，避免 Fastly 421 误拒。",
+    "tags": ["media", "streaming", "twitch", "cloudfront"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": [],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "static-cdn.jtvnw.net",
+      "*.jtvnw.net",
+      "usher.ttvnw.net",
+      "*.ttvnw.net",
+      "*.cloudfront.net"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "clean_doh",
+    "poolKey": "",
+    "probeCname": "static-cdn.jtvnw.net",
+    "staticFallbackIps": [
+      "151.101.2.214",
+      "151.101.66.214",
+      "13.32.54.34"
+    ]
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L1_MultiRecordChunk",
+      "fakePacketMode": "badsum",
+      "fallbackToMirage": false
+    }
+  }
+}

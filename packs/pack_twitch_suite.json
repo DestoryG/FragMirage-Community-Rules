@@ -1,0 +1,10 @@
+{
+  "id": "pack_twitch_suite",
+  "title": "Twitch 直播与媒体完整加速包",
+  "description": "包含 Twitch 主站/GraphQL API（Fastly 空 SNI Mirage）与静态封面/推流调度/CloudFront（Clean DoH + L1 多记录分片）完整规则组合。",
+  "tags": ["media", "streaming", "twitch", "fastly", "cloudfront"],
+  "rules": [
+    "rule_twitch_web",
+    "rule_twitch_media"
+  ]
+}

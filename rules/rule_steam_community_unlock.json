@@ -3,7 +3,7 @@
   "id": "rule_steam_community_unlock",
   "version": "1.0.0",
   "priority": 100,
-  "enabled": false,
+  "enabled": true,
   "mutexGroup": "steam_community",
   "metadata": {
     "title": "Steam Community (Discussions Read-Only Unlock)",

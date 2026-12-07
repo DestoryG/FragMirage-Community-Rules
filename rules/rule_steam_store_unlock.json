@@ -3,7 +3,7 @@
   "id": "rule_steam_store_unlock",
   "version": "1.0.0",
   "priority": 100,
-  "enabled": false,
+  "enabled": true,
   "mutexGroup": "steam_store",
   "metadata": {
     "title": "Steam Store (Region-Lock & Age-Gate Browse Unlock)",

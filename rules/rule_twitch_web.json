@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_twitch_web",
+  "version": "1.0.0",
+  "priority": 100,
+  "enabled": true,
+  "metadata": {
+    "title": "Twitch Web & API (Fastly Mirage Empty-SNI)",
+    "description": "使用无污染 DoH 解析与 Fastly 边缘节点空 SNI Mirage 代理，绕过 Twitch 主站与 GraphQL API 的严格 SNI 阻断。",
+    "tags": ["media", "streaming", "twitch", "fastly"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": ["fastly_twitch_edge"],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "www.twitch.tv",
+      "twitch.tv",
+      "gql.twitch.tv",
+      "assets.twitch.tv",
+      "passport.twitch.tv",
+      "*.twitch.tv"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "clean_doh",
+    "poolKey": "fastly_twitch_edge",
+    "probeCname": "www.twitch.tv",
+    "staticFallbackIps": [
+      "151.101.2.214",
+      "151.101.66.214",
+      "151.101.130.214",
+      "151.101.194.214"
+    ]
+  },
+  "connection": {
+    "engine": "mirage",
+    "mirageOptions": {
+      "action": "proxy",
+      "sniOverride": "",
+      "fragmentUpstreamTls": true,
+      "certPolicy": "VendorSharedEdgeCert"
+    }
+  }
+}

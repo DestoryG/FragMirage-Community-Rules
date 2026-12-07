@@ -1,0 +1,10 @@
+{
+  "id": "pack_pixiv_suite",
+  "title": "Pixiv 主站与图床完整加速包",
+  "description": "包含 Pixiv 主站/Fanbox/Booth 与 pximg 原图图床双规则（Clean DoH 无污染解析 + L4 伪包乱序分片）。",
+  "tags": ["acg", "pixiv", "pximg", "cloudflare"],
+  "rules": [
+    "rule_pixiv_main",
+    "rule_pixiv_pximg"
+  ]
+}
