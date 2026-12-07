@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "rule_ehentai_front",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "priority": 100,
   "enabled": true,
   "metadata": {
-    "title": "E-Hentai Front & EHGT Thumbnails",
-    "description": "Access E-Hentai main gallery and public thumbnail CDN (ehgt.org) using Cloudflare Anycast Edge and Frag DPI bypass.",
+    "title": "E-Hentai Front (Cloudflare Anycast)",
+    "description": "Access E-Hentai main gallery (e-hentai.org) using Cloudflare Anycast Edge and Frag DPI bypass.",
     "tags": ["acg", "ehentai", "cloudflare"],
     "author": "community",
     "updatedAt": "2026-12-07T00:00:00Z"
@@ -18,9 +18,7 @@
   "match": {
     "domains": [
       "e-hentai.org",
-      "*.e-hentai.org",
-      "ehgt.org",
-      "*.ehgt.org"
+      "*.e-hentai.org"
     ],
     "geositeCodes": [],
     "processes": []

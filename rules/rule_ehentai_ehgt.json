@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "rule_ehentai_ehgt",
+  "version": "1.0.0",
+  "priority": 105,
+  "enabled": true,
+  "metadata": {
+    "title": "EHGT Thumbnail & Static CDN (Clean DoH + Frag)",
+    "description": "E-Hentai 缩略图与静态资源服务器（ehgt.org / ul.ehgt.org）托管于独立单播机房而非 Cloudflare，使用无污染 DoH 实时解析真实 IP 与 L4 伪包乱序直连。",
+    "tags": ["acg", "ehentai", "ehgt", "clean_doh"],
+    "author": "community",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  "dependencies": {
+    "pools": [],
+    "geosites": []
+  },
+  "match": {
+    "domains": [
+      "ehgt.org",
+      "*.ehgt.org"
+    ],
+    "geositeCodes": [],
+    "processes": []
+  },
+  "quicPolicy": "reject_icmp",
+  "ipOptimization": {
+    "enabled": true,
+    "provider": "clean_doh",
+    "poolKey": "",
+    "probeCname": "ehgt.org",
+    "staticFallbackIps": [
+      "185.132.132.79",
+      "185.132.132.76",
+      "62.112.8.152"
+    ]
+  },
+  "connection": {
+    "engine": "frag",
+    "fragOptions": {
+      "mode": "manual",
+      "lockedStrategy": "L4_FakePacketDisorder",
+      "fakePacketMode": "auto_ttl",
+      "fallbackToMirage": false
+    }
+  }
+}
